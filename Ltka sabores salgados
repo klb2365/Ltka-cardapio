@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LTKA Sabores Salgados</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #ffb347, #ffcc33);
+      color: #333;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px;
+      background: #fff3cd;
+      border-bottom: 3px solid #ffa502;
+    }
+
+    h1 {
+      font-size: 26px;
+      margin-bottom: 5px;
+      color: #d35400;
+    }
+
+    h2 {
+      text-align: center;
+      color: #b33939;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 20px auto;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      padding: 20px;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    .sabores {
+      margin-top: 20px;
+    }
+
+    .sabores div {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 8px 0;
+    }
+
+    .sabores input {
+      width: 80px;
+      text-align: center;
+    }
+
+    button {
+      width: 100%;
+      background: #ff9f1a;
+      border: none;
+      padding: 12px;
+      font-size: 18px;
+      color: white;
+      border-radius: 10px;
+      margin-top: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #e67e22;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>LTKA Sabores Salgados</h1>
+    <p>Cardápio Digital</p>
+  </header>
+
+  <div class="container">
+    <label>Nome do Cliente:</label>
+    <input type="text" id="cliente">
+
+    <label>Data de Entrega:</label>
+    <input type="date" id="data">
+
+    <label>Hora da Entrega:</label>
+    <input type="time" id="hora">
+
+    <h2>Sabores do Pedido</h2>
+    <div class="sabores">
+      <div><span>Bolinha de Azeitona</span><input type="number" id="azeitona" value="0"></div>
+      <div><span>Milho</span><input type="number" id="milho" value="0"></div>
+      <div><span>Bacon</span><input type="number" id="bacon" value="0"></div>
+      <div><span>Calabresa</span><input type="number" id="calabresa" value="0"></div>
+      <div><span>Queijo</span><input type="number" id="queijo" value="0"></div>
+      <div><span>Coxinha de Frango</span><input type="number" id="coxinha" value="0"></div>
+      <div><span>Enroladinha de Salsicha</span><input type="number" id="salsicha" value="0"></div>
+      <div><span>Pastel de Carne</span><input type="number" id="carne" value="0"></div>
+      <div><span>Pastel de Pizza</span><input type="number" id="pizza" value="0"></div>
+      <div><span>Quibe</span><input type="number" id="quibe" value="0"></div>
+      <div><span>Churros</span><input type="number" id="churros" value="0"></div>
+    </div>
+
+    <label>Endereço de Entrega:</label>
+    <input type="text" id="rua" placeholder="Rua">
+    <input type="text" id="bairro" placeholder="Bairro">
+    <input type="text" id="numero" placeholder="Número">
+
+    <label>Valor Total (R$):</label>
+    <input type="number" id="valor" step="0.01" placeholder="0.00">
+
+    <button onclick="salvarPedido()">Salvar Pedido</button>
+  </div>
+
+  <footer>LTKA Sabores Salgados © 2025</footer>
+
+  <script>
+    function salvarPedido() {
+      const pedido = {
+        cliente: document.getElementById('cliente').value,
+        data: document.getElementById('data').value,
+        hora: document.getElementById('hora').value,
+        sabores: {
+          azeitona: document.getElementById('azeitona').value,
+          milho: document.getElementById('milho').value,
+          bacon: document.getElementById('bacon').value,
+          calabresa: document.getElementById('calabresa').value,
+          queijo: document.getElementById('queijo').value,
+          coxinha: document.getElementById('coxinha').value,
+          salsicha: document.getElementById('salsicha').value,
+          carne: document.getElementById('carne').value,
+          pizza: document.getElementById('pizza').value,
+          quibe: document.getElementById('quibe').value,
+          churros: document.getElementById('churros').value
+        },
+        endereco: {
+          rua: document.getElementById('rua').value,
+          bairro: document.getElementById('bairro').value,
+          numero: document.getElementById('numero').value
+        },
+        valor: document.getElementById('valor').value
+      };
+      localStorage.setItem('pedidoLTKA', JSON.stringify(pedido));
+      alert('Pedido salvo com sucesso!');
+    }
+  </script>
+
+</body>
+</html>
